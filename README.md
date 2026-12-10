@@ -17,7 +17,7 @@ Báo cáo cuối kì tuần 1 – Môn: Cloud Computing - Đợt 2, HK1 2026–2
 Hệ thống serverless trên AWS (Learner Lab, region us-east-1, mọi Lambda dùng LabRole):
 API Gateway (HTTP API) → Lambda → DynamoDB / S3 / SNS / Secrets Manager, giám sát bằng CloudWatch.
 
-![Kiến trúc](docs/architecture.png)
+![Kiến trúc](So_Do_Kien_Truc.png)
 
 - Đăng ký: `POST /register` → Lambda `register` → bảng Tickets → Lambda `generate-qr` (ký HMAC, lưu ảnh QR vào S3, gửi link qua SNS).
 - Check-in: `POST /checkin` → Lambda `checkin` → xác minh HMAC và hạn dùng → tra Blocklist → ghi có điều kiện vào Tickets (chống check-in trùng).
