@@ -37,7 +37,7 @@ Chi tiết thiết kế: [docs/design.md](docs/design.md). Sơ đồ tuần tự
 ## Cấu trúc thư mục
 
 ```
-docs/            báo cáo, sơ đồ (.drawio, .puml, .png), thiết kế, worklog
+docs/            báo cáo, sơ đồ (.drawio,.png), thiết kế, worklog
 evidence/week1/  ảnh bằng chứng tuần 1, đặt tên theo số hình trong báo cáo
 infra/           script AWS CLI dựng và dọn hạ tầng tuần 1
 lambdas/         mã nguồn các hàm Lambda (tuần 1 mới có hello)
