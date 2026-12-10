@@ -9,7 +9,7 @@
 
 ## Báo cáo
 
-- Tuần 1: [docs/BaoCao_Tuan1.pdf](docs/Bao_cao_cuoi_ki_tuan_1.pdf)
+- Tuần 1: [docs/Bao_cao_cuoi_ky.pdf](docs/Bao_cao_cuoi_ki_tuan_1.pdf)
 - Worklog: [docs/worklog.md](docs/worklog.md)
 
 ## Kiến trúc
