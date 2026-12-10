@@ -1,6 +1,6 @@
 # Tìm hiểu dịch vụ (tuần 1)
 
-Nội dung chi tiết nằm ở mục 1 của [báo cáo tuần 1](BaoCao_Tuan1.pdf). Bảng dưới tóm tắt vai trò của từng dịch vụ và nguồn học.
+Nội dung chi tiết nằm ở mục 1 của [báo cáo tuần 1](Bao_cao_cuoi_ki_tuan_1.pdf). Bảng dưới tóm tắt vai trò của từng dịch vụ và nguồn học.
 
 | Dịch vụ | Vai trò trong EventQR | Nguồn |
 |---|---|---|
