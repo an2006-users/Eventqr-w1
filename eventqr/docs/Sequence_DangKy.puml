@@ -1,0 +1,74 @@
+@startuml
+
+title BIỂU ĐỒ TUẦN TỰ - ĐĂNG KÝ SỰ KIỆN VÀ PHÁT HÀNH VÉ QR
+
+hide footbox
+
+actor "Người tham dự" as ND
+boundary "Trang đăng ký" as UI
+boundary "API Gateway\n(HTTP API)" as API
+control "Lambda\nregister" as REG
+control "Lambda\ngenerate-qr" as GEN
+database "DynamoDB\nEvents" as EV
+database "DynamoDB\nTickets" as TK
+entity "Secrets Manager\n(hmac-key)" as SM
+entity "Amazon S3\n(ảnh QR)" as S3
+queue "Amazon SNS\n(email)" as SNS
+
+
+' ==================================================
+' GỬI ĐĂNG KÝ
+' ==================================================
+
+ND -> UI : Điền họ tên, email, chọn sự kiện
+UI -> API : POST /register {eventId, email, fullName}
+API -> REG : Gọi Lambda (proxy integration)
+REG -> EV : GetItem(eventId)
+EV --> REG : Thông tin sự kiện
+
+
+alt Sự kiện tồn tại
+
+    REG -> EV : UpdateItem registeredCount + 1\n[điều kiện: registeredCount < capacity]
+
+    alt Còn chỗ
+
+        EV --> REG : Cập nhật thành công
+        REG -> TK : PutItem vé (status = ISSUED, kid)
+        TK --> REG : Lưu thành công
+        REG ->> GEN : Gọi bất đồng bộ (ticketId)
+        REG --> API : 201 Created {ticketId}
+        API --> UI : 201
+        UI --> ND : Hiển thị "Đăng ký thành công"
+
+
+        ' ------------------------------------------
+        ' PHÁT HÀNH VÉ QR (CHẠY NỀN)
+        ' ------------------------------------------
+
+        GEN -> SM : GetSecretValue (AWSCURRENT)
+        SM --> GEN : Khóa HMAC + kid
+        GEN -> GEN : Ký payload ticketId.eventId.exp.kid,\ntạo ảnh QR
+        GEN -> S3 : PutObject qr/{ticketId}.png
+        S3 --> GEN : Lưu thành công
+        GEN -> SNS : Publish link GET /tickets/{id}/qr
+        SNS --> ND : Email chứa link vé
+
+    else Hết chỗ
+
+        EV --> REG : ConditionalCheckFailedException
+        REG --> API : 409 EVENT_FULL
+        API --> UI : 409
+        UI --> ND : Hiển thị "Sự kiện đã hết chỗ"
+
+    end
+
+else Sự kiện không tồn tại
+
+    REG --> API : 404 EVENT_NOT_FOUND
+    API --> UI : 404
+    UI --> ND : Hiển thị "Không tìm thấy sự kiện"
+
+end
+
+@enduml
